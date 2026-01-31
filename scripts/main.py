@@ -46,8 +46,8 @@ class PyTanksIO:
         self.shoot_wait = 380
         self.shooting = False
 
-        self.player1.body._set_position((100, 250))
-        self.player2.body._set_position((width-136, 250))
+        self.player1.body.position = (100, 250)
+        self.player2.body.position = (width-136, 250)
 
         # Add game objects to space
         self.ground.add_to_space(self.space)
@@ -106,7 +106,7 @@ class PyTanksIO:
         for bullet in self.bullets:
             # Collision with ground
             if self.ground.rect.colliderect(bullet.rect):
-                bullet.body.velocity *= 0, 1
+                bullet.body.velocity = 0, 1
 
             bullet.update()
 
